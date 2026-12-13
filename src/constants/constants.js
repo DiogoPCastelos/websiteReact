@@ -66,8 +66,7 @@ export const projectsData = [
       "OCaml, team of 2. Modelled Petri nets as immutable data types and implemented their semantics: transition enabling under arc weights and place capacities, firing, and validating event sequences. Applied to an automated coffee machine. Purely functional: no mutable state or loops.",
     // TODO(diogo): does the course allow publishing this code? If so, add the repo URL.
     link: null,
-    // TODO(diogo): add icon (ocaml.webp)
-    tech: [],
+    tech: ["ocaml.webp"],
   },
   {
     id: 2,
@@ -76,8 +75,7 @@ export const projectsData = [
       "OCaml, individual. Enumerated every valid darts checkout for a target score using inductive, purely functional recursion over sum types.",
     // TODO(diogo): does the course allow publishing this code? If so, add the repo URL.
     link: null,
-    // TODO(diogo): add icon (ocaml.webp)
-    tech: [],
+    tech: ["ocaml.webp"],
   },
   {
     id: 3,

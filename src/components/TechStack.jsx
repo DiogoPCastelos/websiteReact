@@ -1,51 +1,101 @@
 import { motion } from "framer-motion";
 
-const technologies = [
-  // Infrastructure
-  { src: "linux.webp", alt: "linux", link: "https://www.linux.org" },
-  // TODO(diogo): add icon
-  // { src: "rocky.webp", alt: "rocky linux", link: "https://rockylinux.org" },
-  { src: "bash.webp", alt: "bash", link: "https://www.gnu.org/software/bash/" },
-  // TODO(diogo): add icon
-  // { src: "ansible.webp", alt: "ansible", link: "https://docs.ansible.com" },
-  // TODO(diogo): add icon
-  // { src: "jenkins.webp", alt: "jenkins", link: "https://www.jenkins.io" },
-  { src: "docker.webp", alt: "docker", link: "https://docker.com" },
-  // TODO(diogo): add icon
-  // { src: "nginx.webp", alt: "nginx", link: "https://nginx.org" },
-  { src: "git.webp", alt: "git", link: "https://git-scm.com" },
-  // Languages
-  // TODO(diogo): add icon
-  // { src: "ocaml.webp", alt: "ocaml", link: "https://ocaml.org" },
-  { src: "java.webp", alt: "java", link: "https://www.java.com/en/" },
-  { src: "c.webp", alt: "c", link: "https://www.c-language.org" },
+// To add later: Terraform, AWS, Kubernetes, Go, GitHub Actions, Prometheus,
+// Grafana.
+const techGroups = [
   {
-    src: "asm.webp",
-    alt: "assembly",
-    link: "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+    name: "Infrastructure",
+    technologies: [
+      { src: "linux.webp", alt: "Linux", link: "https://www.linux.org" },
+      { src: "rocky.webp", alt: "Rocky Linux", link: "https://rockylinux.org" },
+      { src: "debian.webp", alt: "Debian", link: "https://www.debian.org" },
+      { src: "ansible.webp", alt: "Ansible", link: "https://docs.ansible.com" },
+      { src: "jenkins.webp", alt: "Jenkins", link: "https://www.jenkins.io" },
+      { src: "docker.webp", alt: "Docker", link: "https://docker.com" },
+      { src: "nginx.webp", alt: "NGINX", link: "https://nginx.org" },
+      {
+        src: "bash.webp",
+        alt: "Bash",
+        link: "https://www.gnu.org/software/bash/",
+      },
+      { src: "git.webp", alt: "Git", link: "https://git-scm.com" },
+    ],
   },
   {
-    src: "js.webp",
-    alt: "js",
-    link: "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+    name: "Languages",
+    technologies: [
+      { src: "ocaml.webp", alt: "OCaml", link: "https://ocaml.org" },
+      { src: "java.webp", alt: "Java", link: "https://www.java.com/en/" },
+      { src: "c.webp", alt: "C", link: "https://www.c-language.org" },
+      {
+        src: "asm.webp",
+        alt: "Assembly",
+        link: "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html",
+      },
+      {
+        src: "js.webp",
+        alt: "JavaScript",
+        link: "https://ecma-international.org/publications-and-standards/standards/ecma-262/",
+      },
+      { src: "py.webp", alt: "Python", link: "https://www.python.org/" },
+      { src: "kotlin.webp", alt: "Kotlin", link: "https://kotlinlang.org" },
+      { src: "lua.webp", alt: "Lua", link: "https://www.lua.org" },
+    ],
   },
-  // Web
-  { src: "react.webp", alt: "react", link: "https://react.dev/" },
-  { src: "node.webp", alt: "nodejs", link: "https://nodejs.org/en" },
-  { src: "tailwind.webp", alt: "tailwind", link: "https://tailwindcss.com/" },
-  { src: "vite.webp", alt: "vite", link: "https://vitejs.dev/" },
-  { src: "npm.webp", alt: "npm", link: "http://npmjs.com" },
-  { src: "html.webp", alt: "html", link: "https://html.spec.whatwg.org" },
-  { src: "css.webp", alt: "css", link: "https://www.w3.org/TR/css/#css" },
   {
-    src: "spring.webp",
-    alt: "springboot",
-    link: "https://spring.io/projects/spring-boot",
+    name: "Web & data",
+    technologies: [
+      { src: "react.webp", alt: "React", link: "https://react.dev/" },
+      { src: "node.webp", alt: "Node.js", link: "https://nodejs.org/en" },
+      {
+        src: "spring.webp",
+        alt: "Spring Boot",
+        link: "https://spring.io/projects/spring-boot",
+      },
+      {
+        src: "django.webp",
+        alt: "Django",
+        link: "https://www.djangoproject.com",
+      },
+      {
+        src: "post.webp",
+        alt: "PostgreSQL",
+        link: "https://www.postgresql.org/",
+      },
+      { src: "mongo.webp", alt: "MongoDB", link: "https://www.mongodb.com" },
+      {
+        src: "firebase.webp",
+        alt: "Firebase",
+        link: "https://firebase.google.com/",
+      },
+      {
+        src: "tailwind.webp",
+        alt: "Tailwind CSS",
+        link: "https://tailwindcss.com/",
+      },
+      { src: "vite.webp", alt: "Vite", link: "https://vitejs.dev/" },
+      { src: "html.webp", alt: "HTML", link: "https://html.spec.whatwg.org" },
+      { src: "css.webp", alt: "CSS", link: "https://www.w3.org/TR/css/#css" },
+    ],
   },
-  { src: "post.webp", alt: "postsql", link: "https://www.postgresql.org/" },
-  { src: "mongo.webp", alt: "mongodb", link: "https://www.mongodb.com" },
-  { src: "google.webp", alt: "api", link: "http://console.cloud.google.com" },
-  { src: "discord.webp", alt: "discord", link: "http://discord.com" },
+  {
+    name: "Tools",
+    technologies: [
+      { src: "figma.webp", alt: "Figma", link: "http://figma.com" },
+      {
+        src: "jira.webp",
+        alt: "Jira",
+        link: "https://www.atlassian.com/software/jira",
+      },
+      { src: "npm.webp", alt: "npm", link: "http://npmjs.com" },
+      {
+        src: "google.webp",
+        alt: "Google APIs",
+        link: "http://console.cloud.google.com",
+      },
+      { src: "discord.webp", alt: "Discord", link: "http://discord.com" },
+    ],
+  },
 ];
 
 const TechStack = () => {
@@ -59,17 +109,29 @@ const TechStack = () => {
   };
 
   return (
-    <div className="flex flex-wrap justify-center gap-4 p-4">
-      {technologies.map(({ src, alt, link }, index) => (
-        <motion.img
-          key={index}
-          whileHover={{ rotate: 360 }} // Rotate once on hover
-          transition={springConfig} // Smooth spring animation
-          onClick={() => window.open(link, "_blank")} // Increment rotation on touch
-          src={`${baseURL}images/${src}`}
-          alt={alt}
-          className="size-[6vh] object-contain cursor-pointer"
-        />
+    <div className="w-full max-w-2xl grid grid-cols-1 lg:grid-cols-2 gap-x-8 gap-y-6 p-4 pt-6">
+      {techGroups.map(({ name, technologies }) => (
+        <div key={name}>
+          <h2
+            className="mb-3 text-sm font-semibold uppercase tracking-widest text-purple-200"
+            style={{ fontFamily: "'Inter', sans-serif" }}
+          >
+            {name}
+          </h2>
+          <div className="flex flex-wrap justify-center gap-4">
+            {technologies.map(({ src, alt, link }) => (
+              <motion.img
+                key={src}
+                whileHover={{ rotate: 360 }} // Rotate once on hover
+                transition={springConfig} // Smooth spring animation
+                onClick={() => window.open(link, "_blank")}
+                src={`${baseURL}images/${src}`}
+                alt={alt}
+                className="size-[6vh] object-contain cursor-pointer"
+              />
+            ))}
+          </div>
+        </div>
       ))}
     </div>
   );
