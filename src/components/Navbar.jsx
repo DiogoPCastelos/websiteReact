@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { motion } from "framer-motion";
+import { AnimatePresence, motion } from "framer-motion";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import LiquidGlass from "./LiquidGlass";
@@ -41,16 +41,30 @@ const Navbar = ({ sections, onNavigate }) => {
       className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-max"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      <LiquidGlass className="flex items-center gap-0.5 sm:gap-1 md:gap-3 lg:gap-6 p-1.5 md:p-2.5">
-        <button
-          onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
-          aria-label="Diogo Piteira Castelos, back to top"
-          className="shrink-0 rounded-full cursor-pointer px-1.5 min-[360px]:px-3 sm:px-5 md:px-6 py-2 text-sm sm:text-lg lg:text-xl font-semibold tracking-tight text-white"
-          style={{ fontFamily: "Poppins, sans-serif" }}
-        >
-          <span className="lg:hidden">DPC</span>
-          <span className="hidden lg:inline">Diogo Piteira Castelos</span>
-        </button>
+      <LiquidGlass className="flex items-center p-1.5 md:p-2.5">
+        {/* The intro already shows the name, so it pops out only past it. */}
+        <AnimatePresence initial={false}>
+          {active && (
+            <motion.div
+              key="name"
+              initial={{ width: 0, opacity: 0 }}
+              animate={{ width: "auto", opacity: 1 }}
+              exit={{ width: 0, opacity: 0 }}
+              transition={{ type: "spring", stiffness: 260, damping: 26 }}
+              className="overflow-hidden"
+            >
+              <button
+                onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+                aria-label="Diogo Piteira Castelos, back to top"
+                className="block whitespace-nowrap rounded-full cursor-pointer px-1.5 min-[360px]:px-3 sm:px-5 md:px-6 py-1.5 text-sm sm:text-lg lg:text-xl font-semibold tracking-tight text-white"
+                style={{ fontFamily: "Poppins, sans-serif" }}
+              >
+                <span className="lg:hidden">DPC</span>
+                <span className="hidden lg:inline">Diogo Piteira Castelos</span>
+              </button>
+            </motion.div>
+          )}
+        </AnimatePresence>
 
         <div className="flex items-center lg:gap-2" onMouseLeave={() => setHovered(null)}>
           {sections.map(({ label, ref }) => (
@@ -79,7 +93,7 @@ const Navbar = ({ sections, onNavigate }) => {
           href={`${baseURL}docs/CV - Diogo Piteira Castelos.pdf`}
           download
           aria-label="Download CV (PDF)"
-          className={`${itemClass} liquid-glass-tint flex items-center gap-1.5 sm:gap-2 text-white`}
+          className={`${itemClass} liquid-glass-tint ml-0.5 sm:ml-1 md:ml-3 lg:ml-6 flex items-center gap-1.5 sm:gap-2 text-white`}
         >
           CV
           <FontAwesomeIcon icon={faArrowDown} className="text-[0.8em]" />
