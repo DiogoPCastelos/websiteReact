@@ -8,7 +8,6 @@ import {
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
 import { About, Experience, Projects, Contact, Starfield } from "../components";
-import { useNavigate } from "react-router-dom";
 
 function HomePage() {
   const baseURL = import.meta.env.BASE_URL;
@@ -16,7 +15,6 @@ function HomePage() {
   const [rotation, setRotation] = useState(360);
   const [aboutHeight, setAboutHeight] = useState("100vh");
 
-  const navigate = useNavigate();
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
   const aboutRef = useRef(null);
@@ -82,12 +80,6 @@ function HomePage() {
           </button>
 
           <div className="relative z-10 flex space-x-2 sm:space-x-8 text-base font-semibold text-white">
-            <button
-              onClick={() => navigate("/websites")}
-              className="text-sm md:text-xl px-4 py-2 rounded-xl bg-white/5 hover:bg-transparent transition-all duration-300 backdrop-blur-md shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)] sm:shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)] "
-            >
-              Web-Portfolio
-            </button>
             <a
               href={`${baseURL}/docs/CV - Diogo Piteira Castelos.pdf`}
               download

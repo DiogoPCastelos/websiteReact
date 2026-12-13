@@ -1,9 +1,8 @@
 import React from "react";
 import ReactDOM from "react-dom/client";
-import { createHashRouter, RouterProvider } from "react-router-dom";
+import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
 import "./index.css";
 import HomePage from "./routes/HomePage";
-import Websites from "./routes/Websites";
 import Ideias from "./routes/Ideias";
 import { initializeApp } from "firebase/app";
 import { getAnalytics } from "firebase/analytics";
@@ -24,8 +23,9 @@ getAnalytics(app);
 
 const router = createHashRouter([
   { path: "/", element: <HomePage /> },
-  { path: "/websites", element: <Websites /> },
   { path: "/ideias", element: <Ideias /> },
+  // Old links (e.g. the removed /websites page) go home instead of to an error.
+  { path: "*", element: <Navigate to="/" replace /> },
 ]);
 
 ReactDOM.createRoot(document.getElementById("root")).render(
