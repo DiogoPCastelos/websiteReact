@@ -11,6 +11,7 @@ import {
   Icon,
   Projects,
   Contact,
+  CookieSettingsButton,
   Navbar,
   Starfield,
 } from "../components";
@@ -146,6 +147,7 @@ function HomePage() {
           <div className="text-sm text-gray-400">
             Made with Vite <Icon icon={faReact} /> + TailwindCSS
           </div>
+          <CookieSettingsButton className="mt-2 text-sm text-gray-400 underline underline-offset-4 hover:text-white transition-colors cursor-pointer" />
         </footer>
       </div>
     </div>

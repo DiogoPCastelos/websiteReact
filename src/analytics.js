@@ -1,5 +1,5 @@
 import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
+import { getAnalytics, setAnalyticsCollectionEnabled } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDN1QLdt2nfT8EiTeFwmOJbBWQGmGSFWhw",
@@ -11,5 +11,14 @@ const firebaseConfig = {
   measurementId: "G-7XD00JQPCT",
 };
 
+let analytics = null;
+
 // Sets cookies, so call it only once the visitor has agreed.
-export const startAnalytics = () => getAnalytics(initializeApp(firebaseConfig));
+export const startAnalytics = () => {
+  analytics ??= getAnalytics(initializeApp(firebaseConfig));
+  setAnalyticsCollectionEnabled(analytics, true);
+};
+
+export const stopAnalytics = () => {
+  if (analytics) setAnalyticsCollectionEnabled(analytics, false);
+};

@@ -1,6 +1,6 @@
 //Imports
 import About from "./About";
-import CookieConsent from "./CookieConsent";
+import CookieConsent, { CookieSettingsButton } from "./CookieConsent";
 import Experience from "./Experience";
 import Projects from "./Projects";
 import Contact from "./Contact";
@@ -14,6 +14,7 @@ export {
   About,
   Contact,
   CookieConsent,
+  CookieSettingsButton,
   Experience,
   Icon,
   Navbar,
