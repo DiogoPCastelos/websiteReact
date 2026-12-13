@@ -66,6 +66,12 @@ const CaseStudy = () => (
         roles, so mirrors are configured from code instead of by hand.
       </li>
       <li>
+        <Strong>Migrated legacy shell scripts to Ansible.</Strong> Across both
+        projects I rewrote much of the old Bash provisioning as idempotent
+        Ansible roles, so running the same setup twice is safe and the
+        configuration is readable and versioned.
+      </li>
+      <li>
         <Strong>Migrated live traffic with zero downtime</Strong> and moved the
         fleet to Rocky Linux 9.
       </li>
@@ -110,6 +116,11 @@ const CaseStudy = () => (
       </li>
       <li>
         Delivered ahead of the 10-week plan and presented to the company
+      </li>
+      <li>
+        <Strong>
+          Legacy Bash provisioning replaced by idempotent Ansible roles
+        </Strong>
       </li>
     </List>
 
