@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import emailjs from "@emailjs/browser";
-import { motion } from "framer-motion";
 
 const Contact = () => {
   const [formData, setFormData] = useState({

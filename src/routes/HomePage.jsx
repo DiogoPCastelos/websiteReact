@@ -74,14 +74,15 @@ function HomePage() {
           >
             <img
               src={`${baseURL}images/ava.webp`}
-              alt="Logo"
+              alt="Diogo Piteira Castelos"
               className="h-[6vh] sm:h-[8vh] rounded-full shadow-inner border border-white/30 backdrop-blur-md"
             />
           </button>
 
           <div className="relative z-10 flex space-x-2 sm:space-x-8 text-base font-semibold text-white">
+            {/* TODO(diogo): replace public/docs/CV - Diogo Piteira Castelos.pdf with the new CV */}
             <a
-              href={`${baseURL}/docs/CV - Diogo Piteira Castelos.pdf`}
+              href={`${baseURL}docs/CV - Diogo Piteira Castelos.pdf`}
               download
               className="text-sm md:text-xl px-4 py-2 rounded-xl bg-white/5 hover:bg-transparent transition-all duration-300 backdrop-blur-md shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)] sm:shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)]"
             >

@@ -29,6 +29,8 @@ export default [
       ...react.configs['jsx-runtime'].rules,
       ...reactHooks.configs.recommended.rules,
       'react/jsx-no-target-blank': 'off',
+      // RDFa attribute used by the Creative Commons notice in the footer.
+      'react/no-unknown-property': ['error', { ignore: ['property'] }],
       // The project doesn't use PropTypes (ignored from React 19 on).
       'react/prop-types': 'off',
       'react-refresh/only-export-components': [
