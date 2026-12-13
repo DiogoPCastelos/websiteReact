@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect } from "react";
+import { useState, useRef, useCallback, useEffect, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faReact,
@@ -7,17 +7,31 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
-import { About, Experience, Projects, Contact, Starfield } from "../components";
+import {
+  About,
+  Experience,
+  Projects,
+  Contact,
+  Navbar,
+  Starfield,
+} from "../components";
 
 function HomePage() {
-  const baseURL = import.meta.env.BASE_URL;
   const [aboutVisible, setAboutVisible] = useState(true);
-  const [rotation, setRotation] = useState(360);
   const [aboutHeight, setAboutHeight] = useState("100vh");
 
+  const experienceRef = useRef(null);
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
   const aboutRef = useRef(null);
+  const sections = useMemo(
+    () => [
+      { label: "Experience", ref: experienceRef },
+      { label: "Projects", ref: projectsRef },
+      { label: "Contact", ref: contactRef },
+    ],
+    [],
+  );
 
   useEffect(() => {
     const timeout = setTimeout(() => {
@@ -32,7 +46,6 @@ function HomePage() {
       if (!prev) {
         scrollToSection(aboutRef, (12 * window.innerHeight) / 100);
       }
-      setRotation(prev ? 0 : 360);
 
       const newState = !prev;
       if (newState) {
@@ -59,36 +72,13 @@ function HomePage() {
         {/* ⭐ Canvas Background (Behind Topbar) */}
         <Starfield />
 
-        {/* Topbar (Now Above Starfield) */}
-        <nav
-          className="fixed top-5 left-1/2 -translate-x-1/2 w-[95%] z-50 fit py-4 px-8 flex justify-between items-center
-  backdrop-blur-[1px] rounded-3xl border-b-[0.2px] border-r-[0.2px] bg-white/2 border-white/30 shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)] sm:shadow-[inset_1px_1.78px_0px_rgba(255,255,255,0.6)] overflow-hidden
-  before:content-[''] before:absolute before:inset-0 before:rounded-3xl before:bg-[url('/images/figma_texture_glass.png')] before:opacity-20 before:pointer-events-none before:mix-blend-lighten
-"
-        >
-          <button
-            onClick={toggleAboutSection}
-            className={`relative z-10 transition-transform duration-1000 ease-out ${
-              rotation === 360 ? "rotate-[360deg]" : "rotate-0"
-            }`}
-          >
-            <img
-              src={`${baseURL}images/ava.webp`}
-              alt="Diogo Piteira Castelos"
-              className="h-[6vh] sm:h-[8vh] rounded-full shadow-inner border border-white/30 backdrop-blur-md"
-            />
-          </button>
-
-          <div className="relative z-10 flex space-x-2 sm:space-x-8 text-base font-semibold text-white">
-            <a
-              href={`${baseURL}docs/CV - Diogo Piteira Castelos.pdf`}
-              download
-              className="text-sm md:text-xl px-4 py-2 rounded-xl bg-white/5 hover:bg-transparent transition-all duration-300 backdrop-blur-md shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)] sm:shadow-[inset_0.6px_0.7px_0px_rgba(255,255,255,0.6)]"
-            >
-              CV
-            </a>
-          </div>
-        </nav>
+        {/* Topbar (Above Starfield) */}
+        <Navbar
+          sections={sections}
+          onNavigate={scrollToSection}
+          onAvatarClick={toggleAboutSection}
+          aboutVisible={aboutVisible}
+        />
 
         {/* Main Content */}
         <div className="flex-col mx-0 md:pt-0 pt-12 justify-center overflow-hidden relative z-10">
@@ -109,6 +99,7 @@ function HomePage() {
 
           {/* Experience Section */}
           <div
+            ref={experienceRef}
             className={`w-full px-4 transition-all duration-1000 ease-in-out ${
               aboutVisible ? "pt-[12vh]" : "pt-[16vh]"
             }`}
