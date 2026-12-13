@@ -15,6 +15,13 @@ import {
   Starfield,
 } from "../components";
 
+const LICENSE_ICONS = [
+  { src: "cc.svg", alt: "Creative Commons" },
+  { src: "by.svg", alt: "Attribution" },
+  { src: "nc.svg", alt: "NonCommercial" },
+  { src: "sa.svg", alt: "ShareAlike" },
+];
+
 function HomePage() {
   const experienceRef = useRef(null);
   const projectsRef = useRef(null);
@@ -105,42 +112,14 @@ function HomePage() {
 
           {/* License Section */}
           <div className="flex pt-2 flex-row justify-center">
-            <img
-              style={{
-                height: "22px",
-                marginLeft: "3px",
-                verticalAlign: "text-bottom",
-              }}
-              src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"
-              alt="CC"
-            />
-            <img
-              style={{
-                height: "22px",
-                marginLeft: "3px",
-                verticalAlign: "text-bottom",
-              }}
-              src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"
-              alt="BY"
-            />
-            <img
-              style={{
-                height: "22px",
-                marginLeft: "3px",
-                verticalAlign: "text-bottom",
-              }}
-              src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"
-              alt="NC"
-            />
-            <img
-              style={{
-                height: "22px",
-                marginLeft: "3px",
-                verticalAlign: "text-bottom",
-              }}
-              src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"
-              alt="SA"
-            />
+            {LICENSE_ICONS.map(({ src, alt }) => (
+              <img
+                key={src}
+                src={`${import.meta.env.BASE_URL}images/cc/${src}`}
+                alt={alt}
+                className="h-[22px] ml-[3px]"
+              />
+            ))}
           </div>
           <div className="text-sm text-gray-500">
             <p>
