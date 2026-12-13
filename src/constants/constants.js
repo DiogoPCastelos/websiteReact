@@ -1,3 +1,10 @@
+// Shadow shared by every glass card (projects, experience, case study).
+export const glassCardShadow = `
+  0 0 0 1px rgba(255, 255, 255, 0.04),
+  0 8px 32px rgba(0, 0, 0, 0.25),
+  inset 0 1px 1px rgba(255, 255, 255, 0.08)
+`;
+
 export const projectsData = [
   {
     id: 1,
