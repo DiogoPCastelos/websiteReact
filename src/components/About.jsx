@@ -36,10 +36,10 @@ const About = () => {
       initial={{ opacity: 0, y: 30 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 1.5, ease: "easeOut" }}
-      className="relative w-full flex flex-col md:flex-row min-h-[99vh] bg-transparent px-4 sm:px-6 md:px-10 lg:px-16 h-auto py-6 pt-[12vh] md:pt-36"
+      className="relative w-full grid grid-cols-1 content-start gap-y-8 md:grid-cols-2 md:grid-rows-[auto_auto] md:content-center md:gap-y-0 min-h-[99vh] bg-transparent px-4 sm:px-6 md:px-10 lg:px-16 h-auto py-6 pt-[12vh] md:pt-36"
     >
-      {/* Left Section - Name and Tech */}
-      <div className="flex-1 flex flex-col justify-center items-center text-white text-center px-4">
+      {/* Name: first on mobile, top left on desktop */}
+      <div className="min-w-0 text-white text-center px-4">
         <h1
           className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold tracking-tight"
           style={{ fontFamily: "Poppins, sans-serif" }}
@@ -68,15 +68,14 @@ const About = () => {
         >
           DevSecOps · Automation · Reliability
         </p>
-        <TechStack />
       </div>
 
-      {/* Right Section - Description */}
+      {/* Description: before the tech stack on mobile, right side on desktop */}
       <motion.div
         initial={{ opacity: 0, y: 50 }}
         animate={{ opacity: 1, y: window.outerWidth > 800 ? 30 : 0 }}
         transition={{ duration: 1.5, ease: "easeOut", delay: 0.3 }}
-        className="flex-1 flex flex-col justify-center px-8 sm:px-0 text-white space-y-2 sm:space-y-4 lg:space-y-6 max-w-full"
+        className="min-w-0 md:col-start-2 md:row-start-1 md:row-span-2 flex flex-col justify-center px-4 sm:px-8 md:px-0 text-white space-y-2 sm:space-y-4 lg:space-y-6 max-w-full"
       >
         <p
           className="text-xl leading-relaxed"
@@ -112,6 +111,11 @@ const About = () => {
           sharing.
         </p>
       </motion.div>
+
+      {/* Tech stack: last on mobile, under the name on desktop */}
+      <div className="min-w-0 flex justify-center text-center md:px-4">
+        <TechStack />
+      </div>
     </motion.div>
   );
 };
