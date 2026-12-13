@@ -67,7 +67,7 @@ function HomePage() {
           {/* Contact Section */}
           <div
             ref={contactRef}
-            className="max-w-screen-lg opacity-100 max-h-[100vh] mx-auto pt-24 py-4"
+            className="w-full px-4 pt-[12vh] pb-12"
           >
             <Contact />
           </div>

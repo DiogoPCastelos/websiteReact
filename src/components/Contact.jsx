@@ -1,209 +1,152 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
+import { motion } from "framer-motion";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import { glassCardShadow } from "../constants/constants.js";
+
+const EMAIL = "main@diogopcastelos.pt";
+const EMPTY_FORM = { name: "", email: "", message: "" };
+const COOLDOWN = 10; // seconds between messages
+
+const fieldClass =
+  "w-full px-4 py-3 rounded-2xl bg-white/5 border border-white/15 text-base text-white placeholder-white/40 transition focus:outline-none focus:border-purple-400 focus:bg-white/10 disabled:opacity-60";
+
+const Field = ({ label, as: Tag = "input", ...props }) => (
+  <label className="flex flex-col gap-2">
+    <span className="text-sm font-medium text-gray-300">{label}</span>
+    <Tag className={fieldClass} required {...props} />
+  </label>
+);
 
 const Contact = () => {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    message: "",
-  });
-  const [success, setSuccess] = useState(false);
-  const [error, setError] = useState(false);
+  const [form, setForm] = useState(EMPTY_FORM);
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
   const [cooldown, setCooldown] = useState(0);
-  const [isWaiting, setIsWaiting] = useState(false);
-  const [isExpanded, setIsExpanded] = useState(false);
-  const contactRef = useRef(null);
 
   useEffect(() => {
-    if (cooldown > 0) {
-      const timer = setTimeout(() => setCooldown((prev) => prev - 1), 1000);
-      return () => clearTimeout(timer);
-    } else {
-      setIsWaiting(false);
-    }
+    if (cooldown <= 0) return;
+    const timer = setTimeout(() => setCooldown((prev) => prev - 1), 1000);
+    return () => clearTimeout(timer);
   }, [cooldown]);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData((prev) => ({ ...prev, [name]: value }));
-  };
+  const handleChange = ({ target: { name, value } }) =>
+    setForm((prev) => ({ ...prev, [name]: value }));
 
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (status === "sending" || cooldown > 0) return;
 
-    if (cooldown > 0) {
-      setCooldown((prev) => prev + 10);
-      return;
-    }
-
-    setIsWaiting(true);
-    setCooldown(10);
-
-    emailjs
-      .send(
+    setStatus("sending");
+    try {
+      await emailjs.send(
         import.meta.env.VITE_EMAILJS_SERVICE_ID,
         import.meta.env.VITE_EMAILJS_TEMPLATE_ID,
         {
           to_name: "Diogo Castelos",
-          from_name: formData.name,
-          from_email: formData.email,
-          message: formData.message,
+          from_name: form.name,
+          from_email: form.email,
+          message: form.message,
         },
         import.meta.env.VITE_EMAILJS_USER_ID
-      )
-      .then(
-        () => {
-          setSuccess(true);
-          setError(false);
-          setFormData({ name: "", email: "", message: "" });
-        },
-        (error) => {
-          setSuccess(false);
-          setError(true);
-          console.error("Error sending email:", error);
-        }
       );
+      setStatus("sent");
+      setForm(EMPTY_FORM);
+      setCooldown(COOLDOWN);
+    } catch (error) {
+      setStatus("error");
+      console.error("Error sending email:", error);
+    }
   };
 
-  const toggleContact = () => {
-    setIsExpanded((prev) => {
-      const newState = !prev;
-      if (newState && contactRef.current) {
-        setTimeout(() => {
-          contactRef.current.scrollIntoView({
-            behavior: "smooth",
-            block: "start",
-          });
-        }, 300);
-      }
-      return newState;
-    });
-  };
+  const sending = status === "sending";
 
   return (
-    <div
-      ref={contactRef}
-      className={`relative flex flex-col w-full max-w-lg mx-auto
-    bg-white/5 backdrop-blur-[25px] rounded-3xl shadow-[0_8px_32px_0_rgba(31,38,135,0.2)]
-    border border-white/25 overflow-hidden
-    before:absolute before:inset-0 before:bg-gradient-to-br before:from-white/30 before:to-transparent
-    before:opacity-40 before:pointer-events-none before:rounded-3xl
-  `}
+    <motion.section
+      aria-labelledby="contact-heading"
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.1 }}
+      transition={{ duration: 0.8, ease: "easeOut" }}
+      className="w-full max-w-4xl mx-auto p-6 sm:p-10 grid md:grid-cols-2 gap-8 md:gap-12 bg-white/5 rounded-[24px] border border-white/10"
+      style={{ boxShadow: glassCardShadow, fontFamily: "'Inter', sans-serif" }}
     >
-      {/* Clickable Header */}
-      <div
-        onClick={toggleContact}
-        className="relative z-20 cursor-pointer
-          bg-white/10 backdrop-blur-lg drop-shadow border border-white/30
-          px-6 py-4 flex justify-between items-center text-white text-xl font-semibold tracking-wide
-          hover:bg-white/20 transition rounded-3xl select-none"
-        style={{
-          WebkitBackdropFilter: "blur(15px)",
-          backdropFilter: "blur(15px)",
-        }}
-      >
-        Contact Me
-        <span
-          className={`text-lg inline-block transition-transform duration-300 ease-out ${
-            isExpanded ? "rotate-180" : ""
-          }`}
+      <div className="flex flex-col items-start">
+        <h2
+          id="contact-heading"
+          className="text-3xl sm:text-4xl font-semibold tracking-tight text-white"
+          style={{ fontFamily: "Poppins, sans-serif" }}
         >
-          ▼
-        </span>
-      </div>
-
-      {/* Collapsible Content */}
-      <div
-        className={`relative z-10 overflow-hidden transition-all duration-500 ease-in-out ${
-          isExpanded
-            ? "max-h-[500px] opacity-100 mb-6 p-6"
-            : "max-h-0 opacity-0 mb-0 p-0"
-        }`}
-      >
-        <p className="text-white text-opacity-80 text-lg text-center">
-          Feel free to reach out. I’ll get back to you as soon as possible!
+          Get in touch
+        </h2>
+        <p className="mt-4 text-lg leading-relaxed text-gray-300">
+          I&apos;m looking for graduate roles from 2027 in infrastructure, SRE,
+          platform and DevSecOps. If you have one in mind, or just want to talk
+          Linux, send me a message.
         </p>
-
-        {success && (
-          <p className="text-green-400 text-center mt-2">
-            ✔ Message sent successfully!
-          </p>
-        )}
-        {error && (
-          <p className="text-red-400 text-center mt-2">
-            ✖ Something went wrong. Please try again.
-          </p>
-        )}
-        {isWaiting && (
-          <p className="text-yellow-400 text-center mt-2">
-            ⏳ Please wait {cooldown} seconds before resending.
-          </p>
-        )}
-
-        <form onSubmit={handleSubmit} className="flex flex-col space-y-5 mt-5">
-          <input
-            type="text"
-            name="name"
-            placeholder="Your Name"
-            value={formData.name}
-            onChange={handleChange}
-            className="bg-white/10 backdrop-blur-md border-b border-white/30
-              text-white placeholder-white/70 text-lg
-              focus:outline-none focus:border-green-400 transition p-2 rounded-md"
-            required
-            disabled={isWaiting}
-            style={{
-              WebkitBackdropFilter: "blur(10px)",
-              backdropFilter: "blur(10px)",
-            }}
-          />
-          <input
-            type="email"
-            name="email"
-            placeholder="Your Email"
-            value={formData.email}
-            onChange={handleChange}
-            className="bg-white/10 backdrop-blur-md border-b border-white/30
-              text-white placeholder-white/70 text-lg
-              focus:outline-none focus:border-green-400 transition p-2 rounded-md"
-            required
-            disabled={isWaiting}
-            style={{
-              WebkitBackdropFilter: "blur(10px)",
-              backdropFilter: "blur(10px)",
-            }}
-          />
-          <textarea
-            name="message"
-            rows="4"
-            placeholder="Your Message"
-            value={formData.message}
-            onChange={handleChange}
-            className="bg-white/10 backdrop-blur-md border-b border-white/30
-              text-white placeholder-white/70 text-lg
-              focus:outline-none focus:border-green-400 transition p-2 rounded-md resize-none"
-            required
-            disabled={isWaiting}
-            style={{
-              WebkitBackdropFilter: "blur(10px)",
-              backdropFilter: "blur(10px)",
-            }}
-          ></textarea>
-          <button
-            type="submit"
-            className={`w-full py-3 rounded-xl text-lg font-semibold transition
-              ${
-                isWaiting
-                  ? "bg-gray-500 cursor-not-allowed"
-                  : "bg-green-500 bg-opacity-80 hover:bg-opacity-100"
-              } text-white shadow-lg`}
-            disabled={isWaiting}
-          >
-            {isWaiting ? "Please Wait..." : "Send Message"}
-          </button>
-        </form>
+        <a
+          href={`mailto:${EMAIL}`}
+          className="mt-6 inline-flex items-center gap-3 text-base sm:text-lg text-purple-200 hover:text-white transition-colors"
+        >
+          <FontAwesomeIcon icon={faEnvelope} />
+          {EMAIL}
+        </a>
       </div>
-    </div>
+
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <Field
+          label="Name"
+          type="text"
+          name="name"
+          autoComplete="name"
+          value={form.name}
+          onChange={handleChange}
+          disabled={sending}
+        />
+        <Field
+          label="Email"
+          type="email"
+          name="email"
+          autoComplete="email"
+          value={form.email}
+          onChange={handleChange}
+          disabled={sending}
+        />
+        <Field
+          label="Message"
+          as="textarea"
+          name="message"
+          rows="5"
+          style={{ resize: "none" }}
+          value={form.message}
+          onChange={handleChange}
+          disabled={sending}
+        />
+        <button
+          type="submit"
+          disabled={sending || cooldown > 0}
+          className="liquid-glass-tint w-full py-3.5 rounded-full text-lg font-medium text-white cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+        >
+          {sending
+            ? "Sending…"
+            : cooldown > 0
+              ? `Send another in ${cooldown}s`
+              : "Send message"}
+        </button>
+        <p role="status" className="text-center text-base empty:hidden">
+          {status === "sent" && (
+            <span className="text-green-300">
+              Message sent. Thanks, I&apos;ll get back to you soon!
+            </span>
+          )}
+          {status === "error" && (
+            <span className="text-red-300">
+              That didn&apos;t send. Please try again, or email me directly.
+            </span>
+          )}
+        </p>
+      </form>
+    </motion.section>
   );
 };
 
