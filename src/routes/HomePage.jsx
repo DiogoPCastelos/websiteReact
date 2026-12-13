@@ -7,7 +7,7 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
-import { About, Projects, Contact } from "../components";
+import { About, Experience, Projects, Contact } from "../components";
 import { useNavigate } from "react-router-dom";
 
 function HomePage() {
@@ -199,13 +199,17 @@ function HomePage() {
             )}
           </AnimatePresence>
 
-          {/* Projects Section */}
+          {/* Experience Section */}
           <div
-            ref={projectsRef}
             className={`w-full px-4 transition-all duration-1000 ease-in-out ${
               aboutVisible ? "pt-[12vh]" : "pt-[16vh]"
             }`}
           >
+            <Experience />
+          </div>
+
+          {/* Projects Section */}
+          <div ref={projectsRef} className="w-full px-4 pt-[12vh]">
             <Projects />
           </div>
 
