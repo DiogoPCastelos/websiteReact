@@ -3,7 +3,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
 
 const About = () => {
-  const fullName = "Diogo Piteira Castelos";
+  const fullName = "Diogo Castelos";
   const [displayedText, setDisplayedText] = useState("");
   const [isBlinking, setIsBlinking] = useState(true);
   const aboutRef = useRef(null);
