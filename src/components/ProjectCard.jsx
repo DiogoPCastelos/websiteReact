@@ -1,6 +1,7 @@
 import { useMemo, useRef, useEffect, useState } from "react";
 import { motion, useInView } from "framer-motion";
 import { glassCardShadow } from "../constants/constants.js";
+import Tags from "./Tags";
 
 const IMAGE_SIZE = 80;
 const MIN_SPACING = 80;
@@ -80,7 +81,9 @@ const ProjectCard = ({ project }) => {
         setMousePosition({ x: 0, y: 0 });
       }}
       {...linkProps}
-      className="relative w-full max-w-4xl p-10 flex flex-col md:flex-row items-center gap-10 overflow-hidden group bg-white/5 rounded-[24px] border border-white/10"
+      className={`relative w-full max-w-4xl p-6 sm:p-10 overflow-hidden group bg-white/5 rounded-[24px] border border-white/10 ${
+        project.link ? "hover:bg-white/10 hover:border-purple-300/50" : ""
+      }`}
       style={{
         boxShadow: glassCardShadow,
         transform: "perspective(1000px)",
@@ -144,30 +147,40 @@ const ProjectCard = ({ project }) => {
       </motion.div>
 
       {/* Text Content */}
-      <div className="relative z-10 flex-1 max-w-fit">
-        <motion.h2
-          className="text-3xl font-semibold tracking-tight text-white w-fit relative group-hover:text-purple-200 transition-colors duration-300"
+      <div className="relative z-10">
+        <h2
+          className={`text-3xl font-semibold tracking-tight text-white transition-colors duration-300 ${
+            project.link ? "group-hover:text-purple-200" : ""
+          }`}
           style={{ fontFamily: "Poppins, sans-serif" }}
-          whileHover={{ scale: 1.05 }}
-          transition={{ type: "spring", stiffness: 400, damping: 10 }}
         >
           {project.name}
-          <motion.div
-            className="absolute -bottom-1 left-0 h-0.5 bg-gradient-to-r from-purple-400 to-blue-400 origin-left"
-            initial={{ scaleX: 0 }}
-            whileHover={{ scaleX: 1 }}
-            transition={{ duration: 0.3 }}
-          />
-        </motion.h2>
+        </h2>
 
-        <motion.p
-          className="mt-4 text-gray-300 leading-relaxed text-lg group-hover:text-gray-200 transition-colors duration-300"
+        <p
+          className="mt-4 text-gray-300 leading-relaxed text-lg"
           style={{ fontFamily: "'Inter', sans-serif" }}
-          initial={{ opacity: 0.8 }}
-          whileHover={{ opacity: 1 }}
         >
           {project.description}
-        </motion.p>
+        </p>
+
+        <div
+          className="mt-6 flex flex-wrap items-center justify-between gap-4"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          <Tags items={project.tags} label="Stack" />
+          {project.link && (
+            <span className="ml-auto text-base font-medium text-purple-200 group-hover:text-white transition-colors duration-300">
+              GitHub{" "}
+              <span
+                aria-hidden="true"
+                className="inline-block transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+              >
+                ↗
+              </span>
+            </span>
+          )}
+        </div>
       </div>
     </Card>
   );

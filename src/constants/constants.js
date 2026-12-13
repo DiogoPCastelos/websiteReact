@@ -49,6 +49,7 @@ export const experienceData = [
   },
 ];
 
+// tags: names shown on the card. tech: icons scattered behind the text.
 export const projectsData = [
   // TODO(diogo): enable once the DevSecOps platform project is public.
   // {
@@ -57,6 +58,7 @@ export const projectsData = [
   //   description:
   //     "Terraform, AWS and Kubernetes, with security scanning in CI and a Go CLI.",
   //   link: null,
+  //   tags: ["Terraform", "AWS", "Kubernetes", "Go"],
   //   tech: [],
   // },
   {
@@ -66,6 +68,7 @@ export const projectsData = [
       "OCaml, team of 2. Modelled Petri nets as immutable data types and implemented their semantics: transition enabling under arc weights and place capacities, firing, and validating event sequences. Applied to an automated coffee machine. Purely functional: no mutable state or loops.",
     // TODO(diogo): does the course allow publishing this code? If so, add the repo URL.
     link: null,
+    tags: ["OCaml"],
     tech: ["ocaml.webp"],
   },
   {
@@ -75,6 +78,7 @@ export const projectsData = [
       "OCaml, individual. Enumerated every valid darts checkout for a target score using inductive, purely functional recursion over sum types.",
     // TODO(diogo): does the course allow publishing this code? If so, add the repo URL.
     link: null,
+    tags: ["OCaml"],
     tech: ["ocaml.webp"],
   },
   {
@@ -83,6 +87,7 @@ export const projectsData = [
     description:
       "What started as a university subject became a passion. I explored low-level optimizations, memory management, and CPU instructions, eventually helping classmates understand key Assembly concepts.",
     link: "https://github.com/DiogoPCastelos/Assembly-Examples",
+    tags: ["Assembly"],
     tech: ["asm.webp"],
   },
   {
@@ -91,6 +96,7 @@ export const projectsData = [
     description:
       "Automated data transfer between an ATS and Google Sheets for GConnection, reducing manual work and improving efficiency. The project involved API research, data standardization, and real-time tracking using the Google Sheets API.",
     link: "https://github.com/DiogoPCastelos/ATS-Integration-Google-Sheets-Handler",
+    tags: ["JavaScript", "Node.js", "Google Sheets API"],
     tech: ["js.webp", "google.webp", "node.webp", "git.webp", "npm.webp"],
   },
   {
@@ -99,6 +105,7 @@ export const projectsData = [
     description:
       "Built with React, Vite, and Tailwind, this site was an opportunity to refine my web development skills. I focused on performance, maintainability, and user experience while leveraging various npm libraries for animations and state management.",
     link: "https://github.com/DiogoPCastelos/websiteReact",
+    tags: ["React", "JavaScript", "Tailwind", "Vite"],
     tech: [
       "react.webp",
       "js.webp",
@@ -117,6 +124,7 @@ export const projectsData = [
     description:
       "Developed and maintained Discord bots using the Discord API, JavaScript, and MongoDB. I tackled event-driven programming challenges, API limitations, and debugging through research, documentation, and community resources.",
     link: "https://github.com/DiogoPCastelos/awardsbot",
+    tags: ["JavaScript", "Discord API", "MongoDB"],
     tech: ["js.webp", "discord.webp", "git.webp", "npm.webp", "mongo.webp"],
   },
 ];

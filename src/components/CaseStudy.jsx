@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { glassCardShadow } from "../constants/constants.js";
+import Tags from "./Tags";
 
 const stack = [
   "Rocky Linux 9",
@@ -132,16 +133,7 @@ const CaseStudy = () => (
       flows through it.
     </p>
 
-    <ul aria-label="Stack" className="mt-8 flex flex-wrap gap-2">
-      {stack.map((tag) => (
-        <li
-          key={tag}
-          className="px-3 py-1 text-sm text-gray-200 rounded-full bg-white/5 border border-white/10"
-        >
-          {tag}
-        </li>
-      ))}
-    </ul>
+    <Tags items={stack} label="Stack" className="mt-8" />
   </motion.article>
 );
 

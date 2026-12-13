@@ -1,5 +1,6 @@
 import { motion } from "framer-motion";
 import { experienceData, glassCardShadow } from "../constants/constants.js";
+import Tags from "./Tags";
 
 const Experience = () => (
   <section
@@ -54,18 +55,7 @@ const Experience = () => (
               </ul>
             )}
 
-            {tags && (
-              <ul className="mt-6 flex flex-wrap gap-2">
-                {tags.map((tag) => (
-                  <li
-                    key={tag}
-                    className="px-3 py-1 text-sm text-gray-200 rounded-full bg-white/5 border border-white/10"
-                  >
-                    {tag}
-                  </li>
-                ))}
-              </ul>
-            )}
+            {tags && <Tags items={tags} label="Stack" className="mt-6" />}
           </div>
         </motion.li>
       ))}
