@@ -20,6 +20,17 @@ const saveChoice = (choice) => {
   }
 };
 
+// Earlier versions of the site set these without asking.
+const clearAnalyticsCookies = () => {
+  const domain = location.hostname.replace(/^www\./, "");
+  for (const cookie of document.cookie.split("; ")) {
+    const name = cookie.split("=")[0];
+    if (!/^_ga(_|$)/.test(name)) continue;
+    document.cookie = `${name}=; max-age=0; path=/`;
+    document.cookie = `${name}=; max-age=0; path=/; domain=${domain}`;
+  }
+};
+
 const buttonClass =
   "flex-1 sm:flex-none px-5 py-2 rounded-full text-base font-medium text-white bg-white/10 border border-white/20 hover:bg-white/20 transition-colors cursor-pointer";
 
@@ -38,6 +49,7 @@ const CookieConsent = () => {
 
   const choose = (value) => {
     saveChoice(value);
+    if (value === "declined") clearAnalyticsCookies();
     setChoice(value);
   };
 
