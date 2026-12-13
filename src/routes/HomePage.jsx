@@ -4,8 +4,8 @@ import {
   faReact,
   faLinkedin,
   faGithub,
-  faInstagram,
 } from "@fortawesome/free-brands-svg-icons";
+import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
 import { About, Projects, Contact } from "../components";
 import { useNavigate } from "react-router-dom";
@@ -221,31 +221,31 @@ function HomePage() {
         {/* Footer */}
         <footer className="text-center z-50 py-4">
           <div className="flex justify-center space-x-6 mb-2">
-            <FontAwesomeIcon
-              size="3x"
-              color="white"
-              icon={faLinkedin}
-              onClick={() =>
-                window.open("https://www.linkedin.com/in/diogopcastelos/")
-              }
-              className="cursor-pointer hover:text-secondary"
-            />
-            <FontAwesomeIcon
-              size="3x"
-              color="white"
-              icon={faGithub}
-              onClick={() => window.open("https://github.com/DiogoPCastelos/")}
-              className="cursor-pointer hover:text-secondary"
-            />
-            <FontAwesomeIcon
-              size="3x"
-              color="white"
-              icon={faInstagram}
-              onClick={() =>
-                window.open("https://www.instagram.com/diogopcastelos/")
-              }
-              className="cursor-pointer hover:text-secondary"
-            />
+            <a
+              href="https://www.linkedin.com/in/diogopcastelos/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn"
+              className="text-white hover:text-secondary"
+            >
+              <FontAwesomeIcon size="3x" icon={faLinkedin} />
+            </a>
+            <a
+              href="https://github.com/DiogoPCastelos/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub"
+              className="text-white hover:text-secondary"
+            >
+              <FontAwesomeIcon size="3x" icon={faGithub} />
+            </a>
+            <a
+              href="mailto:main@diogopcastelos.pt"
+              aria-label="Email"
+              className="text-white hover:text-secondary"
+            >
+              <FontAwesomeIcon size="3x" icon={faEnvelope} />
+            </a>
           </div>
 
           {/* License Section */}

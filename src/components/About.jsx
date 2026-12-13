@@ -1,18 +1,8 @@
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import TechStack from "./TechStack";
 import { motion } from "framer-motion";
 import { useEffect, useState, useRef } from "react";
-import { faComputer } from "@fortawesome/free-solid-svg-icons";
 
 const About = () => {
-  const today = new Date();
-  const birthDate = new Date("2003-03-11");
-  const age =
-    (today.getMonth() == birthDate.getMonth() &&
-      today.getDate() >= birthDate.getDate()) ||
-    today.getMonth() > birthDate.getMonth()
-      ? today.getFullYear() - birthDate.getFullYear()
-      : today.getFullYear() - birthDate.getFullYear() - 1;
   const fullName = "Diogo Piteira Castelos";
   const [displayedText, setDisplayedText] = useState("");
   const [isBlinking, setIsBlinking] = useState(true);
@@ -70,13 +60,13 @@ const About = () => {
           className="text-lg sm:text-xl md:text-2xl lg:text-3xl mt-4 opacity-80"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Full-Stack Developer
+          Infrastructure & Linux Engineer
         </p>
         <p
           className="text-base sm:text-lg md:text-xl lg:text-2xl opacity-80"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Mobile and Web Development
+          DevSecOps · Automation · Reliability
         </p>
         <TechStack />
       </div>
@@ -89,27 +79,29 @@ const About = () => {
         className="flex-1 flex flex-col justify-center px-8 sm:px-0 text-white space-y-2 sm:space-y-4 lg:space-y-6 max-w-full"
       >
         <p
-          className="sm:text-block text-xl leading-relaxed"
+          className="text-xl leading-relaxed"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          Hi, my name is <strong>Diogo Piteira Castelos</strong>, a {age}
-          -year-old Computer Engineering student from Évora, Portugal, currently
-          pursuing my{" "}
-          <FontAwesomeIcon icon={faComputer} className="text-gray-300" />{" "}
-          Engineering degree at the <strong>NOVA University of Lisbon</strong>.
-          Alongside my studies, I work as a{" "}
-          <strong>Full-Stack Mobile and Web Software Developer</strong> at{" "}
-          <strong>In-Nova</strong>.
+          Hi, I&apos;m <strong>Diogo Piteira Castelos</strong>, a Computer
+          Engineering student at <strong>NOVA University Lisbon</strong>{" "}
+          (graduating July 2027).
         </p>
-
         <p
-          className="hidden sm:block text-xl leading-relaxed"
+          className="text-xl leading-relaxed"
           style={{ fontFamily: "'Inter', sans-serif" }}
         >
-          I am actively looking for <strong>internships</strong> and{" "}
-          <strong>job opportunities</strong> in software development, eager to
-          contribute, learn, and innovate in dynamic and collaborative
-          environments.
+          I work on <strong>Linux infrastructure and automation</strong>. At{" "}
+          <strong>Aptoide</strong> I automated and live-migrated a production
+          mirror fleet onto Rocky Linux 9 with Ansible and Jenkins: 8 → 4
+          servers, zero downtime and 71% lower cost. I like finding the root
+          cause of a problem, not just fixing the symptom.
+        </p>
+        <p
+          className="text-xl leading-relaxed"
+          style={{ fontFamily: "'Inter', sans-serif" }}
+        >
+          I&apos;m looking for <strong>graduate roles from 2027</strong> in
+          infrastructure, SRE, platform and DevSecOps, in Lisbon or abroad.
         </p>
         <p
           className="italic text-blue-200 sm:block text-xl leading-relaxed"
