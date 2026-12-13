@@ -5,7 +5,7 @@ import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
 import LiquidGlass from "./LiquidGlass";
 
 const itemClass =
-  "relative rounded-full px-2 min-[360px]:px-2.5 sm:px-5 py-2 text-xs min-[360px]:text-[13px] sm:text-base font-medium transition-colors duration-300 cursor-pointer";
+  "relative rounded-full px-2 min-[360px]:px-2.5 sm:px-5 md:px-7 lg:px-10 py-2 md:py-3.5 text-xs min-[360px]:text-[13px] sm:text-base md:text-lg lg:text-xl font-medium transition-colors duration-300 cursor-pointer";
 
 // sections: [{ label, ref }], in page order.
 const Navbar = ({ sections, onNavigate, onAvatarClick, aboutVisible }) => {
@@ -41,7 +41,7 @@ const Navbar = ({ sections, onNavigate, onAvatarClick, aboutVisible }) => {
       className="fixed top-4 sm:top-5 left-1/2 -translate-x-1/2 z-50 w-max"
       style={{ fontFamily: "'Inter', sans-serif" }}
     >
-      <LiquidGlass className="flex items-center gap-0.5 sm:gap-1 p-1.5">
+      <LiquidGlass className="flex items-center gap-0.5 sm:gap-1 md:gap-3 lg:gap-6 p-1.5 md:p-2.5">
         <button
           onClick={onAvatarClick}
           aria-expanded={aboutVisible}
@@ -51,13 +51,13 @@ const Navbar = ({ sections, onNavigate, onAvatarClick, aboutVisible }) => {
           <img
             src={`${baseURL}images/ava.webp`}
             alt="Diogo Piteira Castelos"
-            className={`size-10 sm:size-11 rounded-full ring-1 ring-white/40 transition-transform duration-1000 ease-out ${
+            className={`size-10 sm:size-11 md:size-14 lg:size-15 rounded-full ring-1 ring-white/40 transition-transform duration-1000 ease-out ${
               aboutVisible ? "rotate-[360deg]" : "rotate-0"
             }`}
           />
         </button>
 
-        <div className="flex items-center" onMouseLeave={() => setHovered(null)}>
+        <div className="flex items-center lg:gap-2" onMouseLeave={() => setHovered(null)}>
           {sections.map(({ label, ref }) => (
             <button
               key={label}
