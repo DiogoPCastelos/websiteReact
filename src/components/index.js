@@ -1,5 +1,6 @@
 //Imports
 import About from "./About";
+import CookieConsent from "./CookieConsent";
 import Experience from "./Experience";
 import Projects from "./Projects";
 import Contact from "./Contact";
@@ -8,4 +9,13 @@ import Starfield from "./Starfield";
 import TechStack from "./TechStack";
 
 //Exports
-export { Contact, About, Experience, Projects, Navbar, Starfield, TechStack };
+export {
+  About,
+  Contact,
+  CookieConsent,
+  Experience,
+  Navbar,
+  Projects,
+  Starfield,
+  TechStack,
+};

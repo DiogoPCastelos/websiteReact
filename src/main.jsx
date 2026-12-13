@@ -4,22 +4,7 @@ import { createHashRouter, Navigate, RouterProvider } from "react-router-dom";
 import "./index.css";
 import HomePage from "./routes/HomePage";
 import Ideias from "./routes/Ideias";
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyDN1QLdt2nfT8EiTeFwmOJbBWQGmGSFWhw",
-  authDomain: "websitereact-cd7e9.firebaseapp.com",
-  projectId: "websitereact-cd7e9",
-  storageBucket: "websitereact-cd7e9.firebasestorage.app",
-  messagingSenderId: "629387179127",
-  appId: "1:629387179127:web:678483370ad04faa688272",
-  measurementId: "G-7XD00JQPCT",
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-getAnalytics(app);
+import { CookieConsent } from "./components";
 
 const router = createHashRouter([
   { path: "/", element: <HomePage /> },
@@ -31,6 +16,7 @@ const router = createHashRouter([
 ReactDOM.createRoot(document.getElementById("root")).render(
   <React.StrictMode>
     <RouterProvider router={router} />
+    <CookieConsent />
   </React.StrictMode>
 );
 
