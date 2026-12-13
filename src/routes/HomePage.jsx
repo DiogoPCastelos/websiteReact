@@ -7,7 +7,7 @@ import {
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import { motion, AnimatePresence } from "framer-motion";
-import { About, Experience, Projects, Contact } from "../components";
+import { About, Experience, Projects, Contact, Starfield } from "../components";
 import { useNavigate } from "react-router-dom";
 
 function HomePage() {
@@ -17,7 +17,6 @@ function HomePage() {
   const [aboutHeight, setAboutHeight] = useState("100vh");
 
   const navigate = useNavigate();
-  const canvasRef = useRef(null);
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
   const aboutRef = useRef(null);
@@ -56,94 +55,11 @@ function HomePage() {
     }
   }, []);
 
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    const ctx = canvas.getContext("2d", { alpha: false });
-
-    const timeout = setTimeout(() => {
-      let stars = [];
-
-      const width = window.innerWidth;
-      const totalHeight = Math.max(
-        document.documentElement.scrollHeight,
-        window.innerHeight,
-      );
-
-      const dpr = window.devicePixelRatio || 1;
-      canvas.width = Math.floor(width * dpr);
-      canvas.height = Math.floor(totalHeight * dpr);
-      canvas.style.width = width + "px";
-      canvas.style.height = totalHeight + "px";
-
-      ctx.scale(dpr, dpr);
-
-      const getRandomColor = () => {
-        const colors = [
-          "rgba(173, 216, 230, 1)",
-          "rgba(129, 148, 132, 1)",
-          "rgba(255, 255, 224, 1)",
-          "rgba(252, 227, 151, 1)",
-          "rgba(255, 250, 250, 1)",
-        ];
-        return colors[Math.floor(Math.random() * colors.length)];
-      };
-
-      const count = width > 1000 ? 5000 : width > 800 ? 2000 : 500;
-      stars = Array.from({ length: count }).map(() => ({
-        x: Math.random() * width,
-        y: Math.random() * totalHeight,
-        size: Math.random() * 2.5 + 0.5,
-        brightness: Math.random() * 0.8 + 0.2,
-        twinkleSpeed: Math.random() * 0.001 + 0.002,
-        color: getRandomColor(),
-      }));
-
-      const drawStars = () => {
-        // Fill the canvas with black
-        ctx.fillStyle = "black";
-        ctx.fillRect(0, 0, width, totalHeight);
-
-        ctx.save();
-        ctx.translate(width / 2, totalHeight / 2);
-        ctx.translate(-width / 2, -totalHeight / 2);
-
-        const scrollY = window.scrollY;
-        stars.forEach((star) => {
-          const yOffset = star.y - scrollY * 0.2;
-          const twinkle = Math.sin(Date.now() * star.twinkleSpeed) * 0.5 + 0.5;
-          ctx.fillStyle = star.color.replace(
-            "1)",
-            `${star.brightness * twinkle})`,
-          );
-          ctx.beginPath();
-          ctx.arc(
-            star.x,
-            (yOffset + totalHeight) % totalHeight,
-            star.size * (twinkle + 0.5),
-            0,
-            Math.PI * 2,
-          );
-          ctx.fill();
-        });
-
-        ctx.restore();
-        requestAnimationFrame(drawStars);
-      };
-
-      drawStars();
-    }, 0);
-
-    return () => clearTimeout(timeout);
-  }, []);
-
   return (
     <div className="relative bg-black min-h-screen overflow-x-hidden text-textPrimary flex flex-col">
       <div className="relative bg-black min-h-screen overflow-x-hidden text-textPrimary flex flex-col">
         {/* ⭐ Canvas Background (Behind Topbar) */}
-        <canvas
-          ref={canvasRef}
-          className="fixed top-0 left-0 w-full h-full bg-black block blur-[3px] pointer-events-none z-[10]"
-        />
+        <Starfield />
 
         {/* Topbar (Now Above Starfield) */}
         <nav
