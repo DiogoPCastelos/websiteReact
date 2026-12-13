@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faArrowDown } from "@fortawesome/free-solid-svg-icons";
+import Icon from "./Icon";
 import LiquidGlass from "./LiquidGlass";
 
 const itemClass =
@@ -96,7 +96,7 @@ const Navbar = ({ sections, onNavigate }) => {
           className={`${itemClass} liquid-glass-tint ml-0.5 sm:ml-1 md:ml-3 lg:ml-6 flex items-center gap-1.5 sm:gap-2 text-white`}
         >
           CV
-          <FontAwesomeIcon icon={faArrowDown} className="text-[0.8em]" />
+          <Icon icon={faArrowDown} className="text-[0.8em]" />
         </a>
       </LiquidGlass>
     </nav>

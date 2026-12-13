@@ -1,5 +1,4 @@
 import { useRef, useCallback, useMemo } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faReact,
   faLinkedin,
@@ -9,6 +8,7 @@ import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import {
   About,
   Experience,
+  Icon,
   Projects,
   Contact,
   Navbar,
@@ -90,7 +90,7 @@ function HomePage() {
               aria-label="LinkedIn"
               className="text-white hover:text-secondary"
             >
-              <FontAwesomeIcon size="3x" icon={faLinkedin} />
+              <Icon className="text-[3em]" icon={faLinkedin} />
             </a>
             <a
               href="https://github.com/DiogoPCastelos/"
@@ -99,14 +99,14 @@ function HomePage() {
               aria-label="GitHub"
               className="text-white hover:text-secondary"
             >
-              <FontAwesomeIcon size="3x" icon={faGithub} />
+              <Icon className="text-[3em]" icon={faGithub} />
             </a>
             <a
               href="mailto:main@diogopcastelos.pt"
               aria-label="Email"
               className="text-white hover:text-secondary"
             >
-              <FontAwesomeIcon size="3x" icon={faEnvelope} />
+              <Icon className="text-[3em]" icon={faEnvelope} />
             </a>
           </div>
 
@@ -144,7 +144,7 @@ function HomePage() {
             </p>
           </div>
           <div className="text-sm text-gray-400">
-            Made with Vite <FontAwesomeIcon icon={faReact} /> + TailwindCSS
+            Made with Vite <Icon icon={faReact} /> + TailwindCSS
           </div>
         </footer>
       </div>

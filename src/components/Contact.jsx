@@ -1,8 +1,8 @@
 import { useState, useEffect } from "react";
 import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
+import Icon from "./Icon";
 import { glassCardShadow } from "../constants/constants.js";
 
 const EMAIL = "main@diogopcastelos.pt";
@@ -88,7 +88,7 @@ const Contact = () => {
           href={`mailto:${EMAIL}`}
           className="mt-6 inline-flex items-center gap-3 text-base sm:text-lg text-purple-200 hover:text-white transition-colors"
         >
-          <FontAwesomeIcon icon={faEnvelope} />
+          <Icon icon={faEnvelope} />
           {EMAIL}
         </a>
       </div>
