@@ -80,7 +80,6 @@ function HomePage() {
           </button>
 
           <div className="relative z-10 flex space-x-2 sm:space-x-8 text-base font-semibold text-white">
-            {/* TODO(diogo): replace public/docs/CV - Diogo Piteira Castelos.pdf with the new CV */}
             <a
               href={`${baseURL}docs/CV - Diogo Piteira Castelos.pdf`}
               download
