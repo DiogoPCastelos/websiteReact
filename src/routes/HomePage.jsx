@@ -1,4 +1,4 @@
-import { useState, useRef, useCallback, useEffect, useMemo } from "react";
+import { useRef, useCallback, useMemo } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import {
   faReact,
@@ -6,7 +6,6 @@ import {
   faGithub,
 } from "@fortawesome/free-brands-svg-icons";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
-import { motion, AnimatePresence } from "framer-motion";
 import {
   About,
   Experience,
@@ -17,13 +16,9 @@ import {
 } from "../components";
 
 function HomePage() {
-  const [aboutVisible, setAboutVisible] = useState(true);
-  const [aboutHeight, setAboutHeight] = useState("100vh");
-
   const experienceRef = useRef(null);
   const projectsRef = useRef(null);
   const contactRef = useRef(null);
-  const aboutRef = useRef(null);
   const sections = useMemo(
     () => [
       { label: "Experience", ref: experienceRef },
@@ -33,35 +28,9 @@ function HomePage() {
     [],
   );
 
-  useEffect(() => {
-    const timeout = setTimeout(() => {
-      setAboutHeight("unset");
-    }, 300);
-    return () => clearTimeout(timeout);
-  }, []);
-
-  const toggleAboutSection = () => {
-    setAboutVisible((prev) => {
-      setAboutHeight(prev ? 0 : "auto");
-      if (!prev) {
-        scrollToSection(aboutRef, (12 * window.innerHeight) / 100);
-      }
-
-      const newState = !prev;
-      if (newState) {
-        setTimeout(
-          () => scrollToSection(aboutRef, (12 * window.innerHeight) / 100),
-          300,
-        );
-      }
-      return newState;
-    });
-  };
-
-  const scrollToSection = useCallback((ref, offset = 0) => {
+  const scrollToSection = useCallback((ref) => {
     if (ref.current) {
-      const y =
-        ref.current.getBoundingClientRect().top + window.scrollY - offset;
+      const y = ref.current.getBoundingClientRect().top + window.scrollY;
       window.scrollTo({ top: y, behavior: "smooth" });
     }
   }, []);
@@ -76,33 +45,16 @@ function HomePage() {
         <Navbar
           sections={sections}
           onNavigate={scrollToSection}
-          onAvatarClick={toggleAboutSection}
-          aboutVisible={aboutVisible}
         />
 
         {/* Main Content */}
         <div className="flex-col mx-0 md:pt-0 pt-12 justify-center overflow-hidden relative z-10">
-          <AnimatePresence>
-            {aboutVisible && (
-              <motion.div
-                ref={aboutRef}
-                initial={{ opacity: 0, height: 0 }} // Start collapsed
-                animate={{ opacity: 1, height: aboutHeight }} // 100vh -> auto
-                exit={{ opacity: 0, height: 0 }} // Collapse smoothly
-                transition={{ duration: 1, ease: "easeInOut" }}
-                className="overflow-hidden"
-              >
-                <About />
-              </motion.div>
-            )}
-          </AnimatePresence>
+          <About />
 
           {/* Experience Section */}
           <div
             ref={experienceRef}
-            className={`w-full px-4 transition-all duration-1000 ease-in-out ${
-              aboutVisible ? "pt-[12vh]" : "pt-[16vh]"
-            }`}
+            className="w-full px-4 pt-[12vh]"
           >
             <Experience />
           </div>
