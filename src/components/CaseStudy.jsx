@@ -1,33 +1,34 @@
 import { motion } from "framer-motion";
 import { glassCardShadow } from "../constants/constants.js";
 
-const sections = [
-  {
-    title: "Problem",
-    text: "Aptoide's first-level OBB and image mirrors ran on 8 servers, cost €1,399/month, and had 16 critical end-of-life warnings.",
-  },
-  {
-    title: "What I built",
-    text: "Jenkins jobs plus Ansible roles to provision the mirrors, a live migration to new hardware, and an OS move to Rocky Linux 9 with security rules applied as code.",
-  },
-  {
-    title: "Result",
-    text: "4 servers, zero downtime, €402/month (−71%), tolerant to one mirror failure per type, delivered ahead of the 10-week plan.",
-  },
-  // TODO(diogo): write a real debugging story, then uncomment to publish it.
-  // Keep it general: no internal hostnames, IPs or confidential details.
-  // {
-  //   title: "Something that broke and how I fixed it",
-  //   text: "What you saw, how you found the root cause, what you changed.",
-  // },
+const stack = [
+  "Rocky Linux 9",
+  "Debian",
+  "Ansible",
+  "Jenkins",
+  "NGINX",
+  "Bash",
+  "JavaScript",
 ];
+
+const Heading = ({ children }) => (
+  <h3 className="mt-8 mb-2 text-xl font-semibold text-white">{children}</h3>
+);
+
+const List = ({ children }) => (
+  <ul className="list-disc pl-5 space-y-2">{children}</ul>
+);
+
+const Strong = ({ children }) => (
+  <strong className="font-semibold text-white">{children}</strong>
+);
 
 const CaseStudy = () => (
   <motion.article
     initial={{ opacity: 0, y: 20 }}
     animate={{ opacity: 1, y: 0 }}
     transition={{ duration: 1.2, ease: "easeOut" }}
-    className="w-full max-w-4xl p-6 sm:p-10 bg-white/5 rounded-[24px] border border-white/10"
+    className="w-full max-w-4xl p-6 sm:p-10 bg-white/5 rounded-[24px] border border-white/10 text-lg leading-relaxed text-gray-300"
     style={{ boxShadow: glassCardShadow, fontFamily: "'Inter', sans-serif" }}
   >
     <p className="text-sm font-semibold uppercase tracking-widest text-purple-200">
@@ -37,16 +38,99 @@ const CaseStudy = () => (
       className="mt-2 text-3xl font-semibold tracking-tight text-white"
       style={{ fontFamily: "Poppins, sans-serif" }}
     >
-      Aptoide mirror fleet migration
+      Rebuilding Aptoide&apos;s first-level mirrors
     </h2>
-    <dl className="mt-4 space-y-4 text-lg leading-relaxed">
-      {sections.map(({ title, text }) => (
-        <div key={title}>
-          <dt className="font-semibold text-white">{title}</dt>
-          <dd className="text-gray-300">{text}</dd>
-        </div>
+    <p className="mt-2 text-base text-gray-400">
+      Infrastructure & Security Intern · Aptoide · Lisbon · Jul–Sep 2025
+    </p>
+    <p className="text-base text-gray-400">
+      Mentor: Tiago Fournigault · Co-mentor: Paulo Trezentos
+    </p>
+
+    <Heading>The problem</Heading>
+    <p>
+      Aptoide&apos;s first-level mirrors, which serve Android app files (OBBs)
+      and images to users, ran on 8 servers with an end-of-life OS and 16
+      critical warnings.
+    </p>
+
+    <Heading>What I built</Heading>
+    <List>
+      <li>
+        <Strong>Consolidated 8 → 4 servers</Strong> while keeping content
+        sharded across mirrors with redundancy. If any one mirror fails, the
+        content is still served.
+      </li>
+      <li>
+        <Strong>Automated the setup</Strong> with Jenkins jobs and Ansible
+        roles, so mirrors are configured from code instead of by hand.
+      </li>
+      <li>
+        <Strong>Migrated live traffic with zero downtime</Strong> and moved the
+        fleet to Rocky Linux 9.
+      </li>
+    </List>
+
+    <Heading>What broke, and what I did about it</Heading>
+    <p>
+      The old setup came from legacy integrations: to change anything on a
+      server, even a single config rule, you had to fully rebuild and remount
+      it. That made every small update slow and risky.
+    </p>
+    <p className="mt-4 mb-2">
+      So my second project fixed the process itself. I wrote two Ansible roles:
+    </p>
+    <List>
+      <li>
+        <Strong>Apply Security Rules:</Strong> updates a server&apos;s
+        configuration and security rules in place, without a rebuild and with no
+        downtime.
+      </li>
+      <li>
+        <Strong>Decommission:</Strong> retires servers that are no longer
+        needed, cleanly and repeatably.
+      </li>
+    </List>
+
+    <Heading>Results</Heading>
+    <List>
+      <li>
+        <Strong>4 servers instead of 8</Strong>, tolerant to one mirror failure
+        per type
+      </li>
+      <li>
+        <Strong>71% lower</Strong> monthly cost
+      </li>
+      <li>
+        <Strong>16 critical EOL warnings</Strong> cleared
+      </li>
+      <li>
+        Config changes no longer need a full rebuild, which saves the infra team
+        time on every update
+      </li>
+      <li>
+        Delivered ahead of the 10-week plan and presented to the company
+      </li>
+    </List>
+
+    <Heading>Also worked on</Heading>
+    <p>
+      <Strong>Anbox (Android in a container):</Strong> investigated adding
+      keyboard input to Anbox using its JavaScript SDK. Built a detailed logging
+      system inside Anbox that records every touch event, to trace how input
+      flows through it.
+    </p>
+
+    <ul aria-label="Stack" className="mt-8 flex flex-wrap gap-2">
+      {stack.map((tag) => (
+        <li
+          key={tag}
+          className="px-3 py-1 text-sm text-gray-200 rounded-full bg-white/5 border border-white/10"
+        >
+          {tag}
+        </li>
       ))}
-    </dl>
+    </ul>
   </motion.article>
 );
 

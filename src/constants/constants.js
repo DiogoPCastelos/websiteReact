@@ -13,9 +13,9 @@ export const experienceData = [
     role: "Infrastructure & Security Intern",
     meta: "Lisbon · Jul–Sep 2025",
     points: [
-      "Rebuilt the sharded OBB and image mirrors: 8 → 4 servers with Jenkins jobs and Ansible roles",
+      "Rebuilt the OBB and image mirrors: 8 → 4 servers with Jenkins jobs and Ansible roles",
       "Live-migrated traffic with zero downtime, keeping tolerance to one mirror failure per type",
-      "Cut cost from €1,399 to €402/month (−71%)",
+      "Cut monthly cost by 71%",
       "Moved the fleet to Rocky Linux 9 and hardened it, clearing 16 critical EOL warnings",
       "Wrote Decommission and Apply Security Rules Ansible roles; delivered ahead of the 10-week plan",
     ],
