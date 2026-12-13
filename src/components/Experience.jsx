@@ -15,7 +15,7 @@ const Experience = () => (
       Experience
     </h2>
 
-    <ol className="relative ml-2 pl-6 sm:pl-10 border-l border-white/20 space-y-8">
+    <ol className="relative sm:ml-2 sm:pl-10 sm:border-l border-white/20 space-y-8">
       {experienceData.map(({ id, org, role, meta, points, tags }) => (
         <motion.li
           key={id}
@@ -28,7 +28,7 @@ const Experience = () => (
           {/* Timeline dot */}
           <span
             aria-hidden="true"
-            className="absolute top-10 -left-6 sm:-left-10 -translate-x-1/2 size-3 rounded-full bg-gradient-to-r from-purple-400 to-blue-400"
+            className="hidden sm:block absolute top-10 -left-10 -translate-x-1/2 size-3 rounded-full bg-gradient-to-r from-purple-400 to-blue-400"
           />
 
           <div
