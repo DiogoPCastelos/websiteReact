@@ -81,19 +81,19 @@ const techGroups = [
   {
     name: "Tools",
     technologies: [
-      { src: "figma.webp", alt: "Figma", link: "http://figma.com" },
+      { src: "figma.webp", alt: "Figma", link: "https://www.figma.com" },
       {
         src: "jira.webp",
         alt: "Jira",
         link: "https://www.atlassian.com/software/jira",
       },
-      { src: "npm.webp", alt: "npm", link: "http://npmjs.com" },
+      { src: "npm.webp", alt: "npm", link: "https://www.npmjs.com" },
       {
         src: "google.webp",
         alt: "Google APIs",
-        link: "http://console.cloud.google.com",
+        link: "https://console.cloud.google.com",
       },
-      { src: "discord.webp", alt: "Discord", link: "http://discord.com" },
+      { src: "discord.webp", alt: "Discord", link: "https://discord.com" },
     ],
   },
 ];
@@ -124,7 +124,7 @@ const TechStack = () => {
                 key={src}
                 whileHover={{ rotate: 360 }} // Rotate once on hover
                 transition={springConfig} // Smooth spring animation
-                onClick={() => window.open(link, "_blank")}
+                onClick={() => window.open(link, "_blank", "noopener")}
                 src={`${baseURL}images/${src}`}
                 alt={alt}
                 className="size-[6vh] object-contain cursor-pointer"
