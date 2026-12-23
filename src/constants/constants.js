@@ -5,6 +5,9 @@ export const glassCardShadow = `
   inset 0 1px 1px rgba(255, 255, 255, 0.08)
 `;
 
+// Public key of the forms' robot check. Without it the forms skip the check.
+export const recaptchaSiteKey = import.meta.env.VITE_RECAPTCHA_SITE_KEY;
+
 // Professional and leadership experience, in display order.
 export const experienceData = [
   {

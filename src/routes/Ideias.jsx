@@ -2,6 +2,8 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import emailjs from "@emailjs/browser";
+import Recaptcha from "../components/Recaptcha";
+import { recaptchaSiteKey } from "../constants/constants.js";
 
 // Link to last year's motion-subscription tool (leave empty to hide the link).
 const LAST_YEAR_URL = "https://termo.diogopcastelos.pt";
@@ -53,8 +55,10 @@ const inputClass =
 const Ideias = () => {
   const navigate = useNavigate();
   const [form, setForm] = useState(EMPTY);
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | unchecked | sending | sent | error
   const [cooldown, setCooldown] = useState(0);
+  const [captcha, setCaptcha] = useState(""); // token from the robot check
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     document.title = "Ideias · Convenção IL";
@@ -84,6 +88,10 @@ const Ideias = () => {
       setStatus("sent");
       return;
     }
+    if (recaptchaSiteKey && !captcha) {
+      setStatus("unchecked");
+      return;
+    }
 
     setStatus("sending");
     const message = [
@@ -105,6 +113,7 @@ const Ideias = () => {
           from_name: `[Ideias Convenção] ${form.name || "Anónimo"}`,
           from_email: form.contact || "anonimo",
           message,
+          ...(captcha && { "g-recaptcha-response": captcha }),
         },
         import.meta.env.VITE_EMAILJS_USER_ID
       )
@@ -118,7 +127,11 @@ const Ideias = () => {
           console.error("Erro ao enviar ideia:", err);
           setStatus("error");
         }
-      );
+      )
+      .finally(() => {
+        setCaptcha("");
+        setAttempt((n) => n + 1);
+      });
   };
 
   return (
@@ -321,6 +334,17 @@ const Ideias = () => {
                   aria-hidden="true"
                 />
 
+                {recaptchaSiteKey && (
+                  <Recaptcha key={attempt} onChange={setCaptcha} />
+                )}
+
+                {status === "unchecked" && !captcha && (
+                  <p className="text-red-400 text-sm">
+                    ✖ Falta confirmares que não és um robô. Se a caixa não
+                    aparecer, desliga o bloqueador de anúncios e tenta outra
+                    vez.
+                  </p>
+                )}
                 {status === "error" && (
                   <p className="text-red-400 text-sm">
                     ✖ Algo correu mal. Tenta outra vez daqui a pouco.

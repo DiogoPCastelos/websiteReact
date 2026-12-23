@@ -3,10 +3,16 @@ import emailjs from "@emailjs/browser";
 import { motion } from "framer-motion";
 import { faEnvelope } from "@fortawesome/free-solid-svg-icons";
 import Icon from "./Icon";
-import { glassCardShadow } from "../constants/constants.js";
+import Recaptcha from "./Recaptcha";
+import { glassCardShadow, recaptchaSiteKey } from "../constants/constants.js";
 
 const EMAIL = "main@diogopcastelos.pt";
-const EMPTY_FORM = { name: "", email: "", message: "" };
+const EMPTY_FORM = {
+  name: "",
+  email: "",
+  message: "",
+  website: "", // honeypot
+};
 const COOLDOWN = 10; // seconds between messages
 
 const fieldClass =
@@ -21,8 +27,10 @@ const Field = ({ label, as: Tag = "input", ...props }) => (
 
 const Contact = () => {
   const [form, setForm] = useState(EMPTY_FORM);
-  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const [status, setStatus] = useState("idle"); // idle | unchecked | sending | sent | error
   const [cooldown, setCooldown] = useState(0);
+  const [captcha, setCaptcha] = useState(""); // token from the robot check
+  const [attempt, setAttempt] = useState(0);
 
   useEffect(() => {
     if (cooldown <= 0) return;
@@ -37,6 +45,16 @@ const Contact = () => {
     e.preventDefault();
     if (status === "sending" || cooldown > 0) return;
 
+    // Bots fill hidden fields; pretend it worked.
+    if (form.website) {
+      setStatus("sent");
+      return;
+    }
+    if (recaptchaSiteKey && !captcha) {
+      setStatus("unchecked");
+      return;
+    }
+
     setStatus("sending");
     try {
       await emailjs.send(
@@ -47,6 +65,7 @@ const Contact = () => {
           from_name: form.name,
           from_email: form.email,
           message: form.message,
+          ...(captcha && { "g-recaptcha-response": captcha }),
         },
         import.meta.env.VITE_EMAILJS_USER_ID
       );
@@ -56,6 +75,9 @@ const Contact = () => {
     } catch (error) {
       setStatus("error");
       console.error("Error sending email:", error);
+    } finally {
+      setCaptcha("");
+      setAttempt((prev) => prev + 1);
     }
   };
 
@@ -99,6 +121,7 @@ const Contact = () => {
           type="text"
           name="name"
           autoComplete="name"
+          maxLength={100}
           value={form.name}
           onChange={handleChange}
           disabled={sending}
@@ -108,6 +131,7 @@ const Contact = () => {
           type="email"
           name="email"
           autoComplete="email"
+          maxLength={150}
           value={form.email}
           onChange={handleChange}
           disabled={sending}
@@ -117,11 +141,26 @@ const Contact = () => {
           as="textarea"
           name="message"
           rows="5"
+          maxLength={3000}
           style={{ resize: "none" }}
           value={form.message}
           onChange={handleChange}
           disabled={sending}
         />
+
+        {/* Honeypot: hidden from humans */}
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          value={form.website}
+          onChange={handleChange}
+          className="hidden"
+          aria-hidden="true"
+        />
+
+        {recaptchaSiteKey && <Recaptcha key={attempt} onChange={setCaptcha} />}
         <button
           type="submit"
           disabled={sending || cooldown > 0}
@@ -134,6 +173,12 @@ const Contact = () => {
               : "Send message"}
         </button>
         <p role="status" className="text-center text-base empty:hidden">
+          {status === "unchecked" && !captcha && (
+            <span className="text-red-300">
+              Please tick &quot;I&apos;m not a robot&quot; first. If you
+              can&apos;t see it, email me directly.
+            </span>
+          )}
           {status === "sent" && (
             <span className="text-green-300">
               Message sent. Thanks, I&apos;ll get back to you soon!

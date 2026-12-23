@@ -50,7 +50,10 @@ Create a `.env` file in the root directory and configure your EmailJS credential
 VITE_EMAILJS_SERVICE_ID=your_service_id
 VITE_EMAILJS_TEMPLATE_ID=your_template_id
 VITE_EMAILJS_USER_ID=your_user_id
+VITE_RECAPTCHA_SITE_KEY=your_recaptcha_v2_site_key
 ```
+
+The reCAPTCHA key is optional: without it, the forms skip the robot check. Turn on reCAPTCHA V2 in the EmailJS template only after deploying with the key, or the forms stop sending.
 
 4️⃣ **Run the development server**
 
